@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ExternalLink, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
+import { Activity, ExternalLink, Heater, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { MobileMenu } from "./MobileMenu";
 
@@ -63,6 +63,14 @@ export function Navbar() {
           >
             <Droplets className="h-4 w-4" />
             SANITÄR
+          </Link>
+
+          <Link
+            href="/fbh"
+            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+          >
+            <Heater className="h-4 w-4" />
+            FBH
           </Link>
 
           <Link
