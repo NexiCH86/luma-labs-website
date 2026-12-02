@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Activity, Boxes, Droplets, ExternalLink, Heater, Snowflake, LockKeyhole, Menu, Radar, Wind, X, Zap } from "lucide-react";
+import { Activity, Boxes, ChartSpline, Droplets, ExternalLink, Heater, Snowflake, LockKeyhole, Menu, Radar, Wind, X, Zap } from "lucide-react";
 
 const sectionLinks = [
   ["Lösungen", "/#loesungen"],
@@ -18,13 +18,14 @@ const productLinks = [
   ["Sanitär", "/sanitaer", Droplets],
   ["FBH", "/fbh", Heater],
   ["Kühllast", "/kuehllast", Snowflake],
+  ["H-X-Diagramm", "/hx", ChartSpline],
   ["CO₂-Verlauf", "/co2", Activity],
   ["Control Center", "/control-center", LockKeyhole],
   ["Fusion", "https://bog-fusion.vercel.app", Boxes],
 ] as const;
 
 /*
- * Navigation fuer Handy, Tablet und kleine Laptops (unter 1880 px). Breiter zeigt die
+ * Navigation fuer Handy, Tablet und kleine Laptops (unter 1960 px). Breiter zeigt die
  * Navbar die Links direkt.
  */
 export function MobileMenu() {
@@ -32,7 +33,7 @@ export function MobileMenu() {
   const close = () => setOpen(false);
 
   return (
-    <div className="min-[1880px]:hidden">
+    <div className="min-[1960px]:hidden">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

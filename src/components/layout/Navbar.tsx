@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ExternalLink, Heater, Snowflake, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
+import { Activity, ChartSpline, ExternalLink, Heater, Snowflake, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { MobileMenu } from "./MobileMenu";
 
@@ -13,12 +13,12 @@ const sectionLinks = [
 export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#061019]/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-20 max-w-[1880px] items-center justify-between px-6 lg:px-10">
+      <nav className="mx-auto flex h-20 max-w-[1960px] items-center justify-between px-6 lg:px-10">
         <Link href="/" aria-label="LuMa Labs Startseite">
           <Logo gradientId="lumaSignetNav" />
         </Link>
 
-        <div className="ml-6 hidden items-center gap-2 whitespace-nowrap text-[12.5px] uppercase tracking-[0.05em] text-slate-300 min-[1880px]:flex">
+        <div className="ml-6 hidden items-center gap-2 whitespace-nowrap text-[12.5px] uppercase tracking-[0.05em] text-slate-300 min-[1960px]:flex">
           {sectionLinks.map(([label, href]) => (
             <Link key={href} href={href} className="transition hover:text-[#00D7E6]">
               {label}
@@ -79,6 +79,14 @@ export function Navbar() {
           >
             <Snowflake className="h-4 w-4" />
             KÜHLLAST
+          </Link>
+
+          <Link
+            href="/hx"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+          >
+            <ChartSpline className="h-4 w-4" />
+            H-X
           </Link>
 
           <Link
