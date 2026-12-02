@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ExternalLink, Heater, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
+import { Activity, ExternalLink, Heater, Snowflake, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { MobileMenu } from "./MobileMenu";
 
@@ -18,7 +18,7 @@ export function Navbar() {
           <Logo gradientId="lumaSignetNav" />
         </Link>
 
-        <div className="hidden items-center gap-3 whitespace-nowrap text-[13px] uppercase tracking-[0.1em] text-slate-300 min-[1880px]:flex">
+        <div className="ml-6 hidden items-center gap-2 whitespace-nowrap text-[12.5px] uppercase tracking-[0.05em] text-slate-300 min-[1880px]:flex">
           {sectionLinks.map(([label, href]) => (
             <Link key={href} href={href} className="transition hover:text-[#00D7E6]">
               {label}
@@ -27,7 +27,7 @@ export function Navbar() {
 
           <a
             href="https://bog-fusion.vercel.app"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Boxes className="h-4 w-4" />
             FUSION
@@ -35,7 +35,7 @@ export function Navbar() {
 
           <Link
             href="/radar"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Radar className="h-4 w-4" />
             RADAR
@@ -43,7 +43,7 @@ export function Navbar() {
 
           <Link
             href="/energy"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Zap className="h-4 w-4" />
             ENERGY
@@ -51,7 +51,7 @@ export function Navbar() {
 
           <Link
             href="/kanalnetz"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Wind className="h-4 w-4" />
             KANALNETZ
@@ -59,7 +59,7 @@ export function Navbar() {
 
           <Link
             href="/sanitaer"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Droplets className="h-4 w-4" />
             SANITÄR
@@ -67,15 +67,23 @@ export function Navbar() {
 
           <Link
             href="/fbh"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Heater className="h-4 w-4" />
             FBH
           </Link>
 
           <Link
+            href="/kuehllast"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+          >
+            <Snowflake className="h-4 w-4" />
+            KÜHLLAST
+          </Link>
+
+          <Link
             href="/co2"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-3 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
           >
             <Activity className="h-4 w-4" />
             CO₂
@@ -83,7 +91,7 @@ export function Navbar() {
 
           <Link
             href="/control-center"
-            className="inline-flex items-center gap-2 rounded-md border border-[#00D7E6]/45 bg-[#00D7E6]/[0.06] px-3 py-2 font-semibold text-[#55ECE9] shadow-[0_0_24px_rgba(0,215,230,0.06)] transition hover:-translate-y-0.5 hover:border-[#00D7E6]/75 hover:bg-[#00D7E6]/[0.12] hover:text-white hover:shadow-[0_10px_30px_rgba(0,215,230,0.12)]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/45 bg-[#00D7E6]/[0.06] px-3 py-2 font-semibold text-[#55ECE9] shadow-[0_0_24px_rgba(0,215,230,0.06)] transition hover:-translate-y-0.5 hover:border-[#00D7E6]/75 hover:bg-[#00D7E6]/[0.12] hover:text-white hover:shadow-[0_10px_30px_rgba(0,215,230,0.12)]"
           >
             <LockKeyhole className="h-4 w-4" />
             Control Center

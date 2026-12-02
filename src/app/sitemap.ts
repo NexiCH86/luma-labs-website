@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/kanalnetz", 0.8],
     ["/sanitaer", 0.8],
     ["/fbh", 0.8],
+    ["/kuehllast", 0.8],
     ["/co2", 0.8],
     ...products.map((product) => [`/loesungen/${product.slug}`, 0.6] as const),
     ["/impressum", 0.2],
