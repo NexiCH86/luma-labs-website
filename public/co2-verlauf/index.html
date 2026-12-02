@@ -48,12 +48,28 @@
   .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
   .printonly { display: none; }
   @media print {
-    header button, .noprint { display: none !important; }
+    @page { size: A4 landscape; margin: 8mm; }
+    html, body { background: #fff; font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { padding: 8px 12px; }
+    header h1 { font-size: 15px; }
+    header button, .noprint, .hint { display: none !important; }
     .printonly { display: block; }
-    body { background: #fff; }
-    main { grid-template-columns: 1fr; padding: 0; }
-    .card { border: 0; padding: 6px 0; }
-    #inputs input, #inputs select { border: 0; padding: 0; }
+    .ptitle { font-size: 13px; font-weight: 600; text-align: right; }
+    #metaRow { display: none; }
+    main { grid-template-columns: 62mm 1fr; gap: 6mm; padding: 4mm 0 0; max-width: none; }
+    .card { border: 0; padding: 0; break-inside: avoid; }
+    .card h2 { margin-bottom: 4px; }
+    .row { margin-bottom: 3px; gap: 4px; }
+    label { font-size: 9px; }
+    #inputs input, #inputs select { border: 0; padding: 0; margin: 0; font-size: 11px; height: auto; }
+    .unit span { bottom: 0; font-size: 9px; }
+    .blocks .b { grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-bottom: 2px; }
+    .verdict { font-size: 13px; padding: 6px 10px; margin-bottom: 6px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 6px; }
+    .kpi { padding: 4px 8px; }
+    .kpi .v { font-size: 15px; }
+    .chartwrap svg { max-height: 105mm; }
+    .note { font-size: 9px; margin-top: 4px; }
   }
 </style>
 </head>
@@ -64,6 +80,7 @@
     <div class="sub">Reicht der Luftwechsel? CO₂-Konzentration eines Raums über den Tag</div>
   </div>
   <div class="spacer"></div>
+  <div class="printonly ptitle" id="ptitle"></div>
   <button type="button" onclick="window.print()">Drucken / PDF</button>
 </header>
 
@@ -77,7 +94,7 @@
         <option value="office">Grossraumbüro</option>
       </select>
     </label>
-    <div class="row">
+    <div class="row" id="metaRow">
       <label>Projekt / Raum<input id="name" type="text" placeholder="z. B. Schulhaus Nord, Zi. 2.14" /></label>
       <label>Datum<input id="date" type="text" /></label>
     </div>
@@ -280,6 +297,7 @@ let showRec = true;
 function update() {
   const { s, errs } = readScenario();
   save();
+  $("ptitle").textContent = [$("name").value.trim(), $("date").value.trim()].filter(Boolean).join(" · ");
   if (errs.length) { $("out").innerHTML = `<p class="err">Bitte prüfen: ${errs.join(", ")}.</p>`; return; }
   const r = simulate(s);
   const pp = peakPersons(s);
