@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BOG CO₂-Verlauf</title>
+<style>
+  :root {
+    --blue: #0091BA; --blue-dark: #00708f; --gold: #BCA95B; --grey: #F1F1F1;
+    --ink: #1d2830; --muted: #5f6d76; --line: #d5dade; --card: #ffffff;
+    --ok: #1a9e6f; --warn: #d99a1e; --bad: #e06a2c; --crit: #c8333a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--grey); color: var(--ink); font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  header { background: var(--blue); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .sub { opacity: .85; font-size: 12px; }
+  header .spacer { flex: 1; }
+  header button { background: #fff; color: var(--blue-dark); border: 0; border-radius: 4px; padding: 7px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px; max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--blue-dark); margin: 0 0 10px; }
+  label { display: block; font-size: 12px; color: var(--muted); }
+  input, select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; font: inherit; color: var(--ink); background: #fff; margin-top: 2px; }
+  input:focus, select:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+  .unit { position: relative; }
+  .unit span { position: absolute; right: 8px; bottom: 7px; font-size: 12px; color: var(--muted); pointer-events: none; }
+  .unit input { padding-right: 42px; }
+  .blocks .b { display: grid; grid-template-columns: 1fr 1fr 1fr 28px; gap: 6px; margin-bottom: 6px; align-items: end; }
+  .icon { border: 1px solid var(--line); background: #fff; border-radius: 4px; height: 32px; cursor: pointer; color: var(--muted); font-size: 16px; }
+  .add { border: 1px dashed var(--blue); color: var(--blue-dark); background: transparent; border-radius: 4px; padding: 6px; width: 100%; cursor: pointer; font: inherit; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .verdict { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; padding: 10px 12px; border-radius: 4px; border-left: 5px solid; margin-bottom: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpi { background: var(--grey); border-radius: 4px; padding: 8px 10px; }
+  .kpi .l { font-size: 11px; color: var(--muted); }
+  .kpi .v { font-size: 19px; font-weight: 600; }
+  .chartwrap { width: 100%; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; align-items: center; }
+  .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  .legend .box { height: 10px; width: 14px; }
+  .legend label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; cursor: pointer; }
+  .legend input { width: auto; margin: 0; }
+  .err { color: var(--crit); font-weight: 600; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .printonly { display: none; }
+  @media print {
+    header button, .noprint { display: none !important; }
+    .printonly { display: block; }
+    body { background: #fff; }
+    main { grid-template-columns: 1fr; padding: 0; }
+    .card { border: 0; padding: 6px 0; }
+    #inputs input, #inputs select { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>BOG CO₂-Verlauf</h1>
+    <div class="sub">Reicht der Luftwechsel? CO₂-Konzentration eines Raums über den Tag</div>
+  </div>
+  <div class="spacer"></div>
+  <button type="button" onclick="window.print()">Drucken / PDF</button>
+</header>
+
+<main>
+  <section class="card" id="inputs">
+    <h2>Raum und Lüftung</h2>
+    <label class="noprint" style="margin-bottom:9px">Nutzung (Vorlage)
+      <select id="preset">
+        <option value="classroom">Schulzimmer</option>
+        <option value="meeting">Sitzungszimmer</option>
+        <option value="office">Grossraumbüro</option>
+      </select>
+    </label>
+    <div class="row">
+      <label>Projekt / Raum<input id="name" type="text" placeholder="z. B. Schulhaus Nord, Zi. 2.14" /></label>
+      <label>Datum<input id="date" type="text" /></label>
+    </div>
+    <div class="row">
+      <label class="unit">Fläche<input id="area" inputmode="decimal" /><span>m²</span></label>
+      <label class="unit">Raumhöhe<input id="height" inputmode="decimal" /><span>m</span></label>
+    </div>
+    <div class="row">
+      <label class="unit">Aussenluft<input id="airflow" inputmode="decimal" /><span>m³/h</span></label>
+      <label class="unit">Infiltration<input id="infil" inputmode="decimal" /><span>1/h</span></label>
+    </div>
+    <div class="row">
+      <label>Lüftung ein<input id="ventFrom" /></label>
+      <label>Lüftung aus<input id="ventTo" /></label>
+    </div>
+    <div class="row">
+      <label class="unit">CO₂ pro Person<input id="perPerson" inputmode="decimal" /><span>l/h</span></label>
+      <label class="unit">Aussenluft-CO₂<input id="outdoor" inputmode="decimal" /><span>ppm</span></label>
+    </div>
+    <h2 style="margin-top:14px">Belegung</h2>
+    <div class="blocks" id="blocks"></div>
+    <button type="button" class="add noprint" id="addBlock">+ Zeitraum</button>
+    <p class="hint">CO₂-Abgabe: Erwachsene Büro ≈ 18–20 l/h, Schulkinder ≈ 12–16 l/h.
+      Richtwerte Schulzimmer: Ziel ≤ 1000 ppm, max. 1400 ppm, 2000 ppm nie überschreiten.</p>
+  </section>
+
+  <section class="card">
+    <h2>Ergebnis</h2>
+    <div id="out"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const LIMITS = { target: 1000, guide: 1400, unacceptable: 2000 };
+const COLORS = { ok: "#1a9e6f", warn: "#d99a1e", bad: "#e06a2c", crit: "#c8333a", blue: "#0091BA", gold: "#BCA95B" };
+const STEP_MIN = 5;
+const STORE = "bog-co2-verlauf-v1";
+
+const PRESETS = {
+  classroom: { area: 70, height: 3, perPerson: 14, airflow: 600, ventFrom: 7, ventTo: 17,
+    blocks: [[8, 9.5, 25], [9.75, 11.75, 25], [13.5, 15.75, 25]] },
+  meeting: { area: 35, height: 3, perPerson: 19, airflow: 300, ventFrom: 7, ventTo: 18,
+    blocks: [[9, 11, 12], [14, 16.5, 12]] },
+  office: { area: 200, height: 3, perPerson: 19, airflow: 600, ventFrom: 6, ventTo: 19,
+    blocks: [[8, 12, 20], [13, 17.5, 20]] },
+};
+
+const $ = (id) => document.getElementById(id);
+const fmtHour = (h) => { const t = Math.round(h * 60); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+const parseHour = (s) => {
+  s = String(s).trim();
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s);
+  if (m) { const min = +m[2]; return min < 60 ? +m[1] + min / 60 : NaN; }
+  return s === "" ? NaN : Number(s.replace(",", "."));
+};
+const num = (s) => (String(s).trim() === "" ? NaN : Number(String(s).replace(",", ".")));
+const fmt = (v, d = 0) => v.toLocaleString("de-CH", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// ---- Simulation: single-zone CO₂ balance, exact per step (same model as BOG H-X) ----
+function personsAt(s, h) { let p = 0; for (const b of s.blocks) if (h >= b.start && h < b.end) p += b.persons; return p; }
+function ventOn(s, h) { return h >= s.ventFrom && h < s.ventTo; }
+function peakPersons(s) { let p = 0; for (let m = 0; m < 1440; m += STEP_MIN) p = Math.max(p, personsAt(s, m / 60)); return p; }
+
+function advance(s, c, persons, on, dt) {
+  const q = (on ? s.airflow : 0) + s.infil * s.volume;
+  const g = persons * s.perPerson / 1000;
+  if (q <= 0) return c + g * 1e6 / s.volume * dt;
+  const steady = s.outdoor + g * 1e6 / q;
+  return steady + (c - steady) * Math.exp(-q / s.volume * dt);
+}
+
+function simulate(s) {
+  const dt = STEP_MIN / 60, steps = 1440 / STEP_MIN;
+  let c = s.outdoor, peak = c, peakHour = 0, sum = 0, occ = 0, aT = 0, aG = 0, aU = 0;
+  const samples = [];
+  for (let i = 0; i <= steps; i++) {
+    const h = i * dt;
+    samples.push([h, c]);
+    if (c > peak) { peak = c; peakHour = h; }
+    if (i === steps) break;
+    const mid = h + dt / 2, p = personsAt(s, mid);
+    const next = advance(s, c, p, ventOn(s, mid), dt);
+    if (p > 0) {
+      occ += STEP_MIN; sum += (c + next) / 2 * STEP_MIN;
+      const hi = Math.max(c, next);
+      if (hi > LIMITS.target) aT += STEP_MIN;
+      if (hi > LIMITS.guide) aG += STEP_MIN;
+      if (hi > LIMITS.unacceptable) aU += STEP_MIN;
+    }
+    c = next;
+  }
+  const mean = occ ? sum / occ : s.outdoor;
+  const above = mean - s.outdoor;
+  const cls = above <= 400 ? 1 : above <= 600 ? 2 : above <= 1000 ? 3 : 4;
+  return { samples, peak, peakHour, mean, aT, aG, aU, occ, cls };
+}
+
+function airflowForLimit(s, limit = LIMITS.target) { return peakPersons(s) * s.perPerson / 1000 * 1e6 / (limit - s.outdoor); }
+
+// ---- Inputs ----
+function addBlockRow(b) {
+  const row = document.createElement("div");
+  row.className = "b";
+  row.innerHTML = `<label>von<input class="bs" value="${fmtHour(b[0])}"></label>
+    <label>bis<input class="be" value="${fmtHour(b[1])}"></label>
+    <label>Personen<input class="bp" inputmode="decimal" value="${b[2]}"></label>
+    <button type="button" class="icon noprint" title="Zeitraum entfernen">×</button>`;
+  row.querySelector("button").onclick = () => { row.remove(); update(); };
+  row.querySelectorAll("input").forEach((i) => (i.oninput = update));
+  $("blocks").appendChild(row);
+}
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  $("area").value = p.area; $("height").value = fmt(p.height, 1);
+  $("airflow").value = p.airflow; $("perPerson").value = p.perPerson;
+  $("ventFrom").value = fmtHour(p.ventFrom); $("ventTo").value = fmtHour(p.ventTo);
+  $("blocks").innerHTML = "";
+  p.blocks.forEach(addBlockRow);
+}
+
+function readScenario() {
+  const errs = [];
+  const need = (v, label, ok) => { if (!Number.isFinite(v) || !ok(v)) errs.push(label); return v; };
+  const area = need(num($("area").value), "Fläche > 0", (v) => v > 0);
+  const height = need(num($("height").value), "Raumhöhe > 0", (v) => v > 0);
+  const s = {
+    volume: area * height,
+    airflow: need(num($("airflow").value), "Aussenluft ≥ 0", (v) => v >= 0),
+    infil: need(num($("infil").value), "Infiltration 0–5 1/h", (v) => v >= 0 && v <= 5),
+    perPerson: need(num($("perPerson").value), "CO₂ pro Person 0–100 l/h", (v) => v > 0 && v <= 100),
+    outdoor: need(num($("outdoor").value), "Aussenluft-CO₂ 300–800 ppm", (v) => v >= 300 && v <= 800),
+    ventFrom: need(parseHour($("ventFrom").value), "Lüftung ein (z. B. 7:00)", (v) => v >= 0 && v <= 24),
+    ventTo: need(parseHour($("ventTo").value), "Lüftung aus (z. B. 17:00)", (v) => v >= 0 && v <= 24),
+    blocks: [],
+  };
+  if (s.ventFrom > s.ventTo) errs.push("Lüftung ein muss vor aus liegen");
+  [...$("blocks").children].forEach((row, i) => {
+    const b = { start: parseHour(row.querySelector(".bs").value), end: parseHour(row.querySelector(".be").value), persons: num(row.querySelector(".bp").value) };
+    if (!(b.start >= 0 && b.end <= 24 && b.start < b.end)) errs.push(`Belegung ${i + 1}: Zeitraum`);
+    if (!(b.persons >= 0)) errs.push(`Belegung ${i + 1}: Personen`);
+    s.blocks.push(b);
+  });
+  return { s, errs };
+}
+
+// ---- Chart ----
+function levelColor(ppm) { return ppm <= LIMITS.target ? COLORS.ok : ppm <= LIMITS.guide ? COLORS.warn : ppm <= LIMITS.unacceptable ? COLORS.bad : COLORS.crit; }
+
+function chart(s, r, rec) {
+  const W = 900, H = 380, L = 56, R = 14, T = 12, B = 34;
+  const pw = W - L - R, ph = H - T - B;
+  const minP = Math.floor(s.outdoor / 100) * 100 - 100;
+  const peak = Math.max(r.peak, rec ? rec.peak : 0);
+  const maxP = Math.max(1600, Math.ceil(peak / 200) * 200 + 200);
+  const x = (h) => L + h / 24 * pw;
+  const y = (p) => T + ph - (p - minP) / (maxP - minP) * ph;
+  const clampY = (p) => y(Math.min(Math.max(p, minP), maxP));
+  let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="CO₂-Verlauf über den Tag">`;
+  const band = (a, b, c) => { o += `<rect x="${L}" y="${clampY(b)}" width="${pw}" height="${Math.max(0, clampY(a) - clampY(b))}" fill="${c}"/>`; };
+  band(minP, LIMITS.target, "rgba(26,158,111,.08)");
+  band(LIMITS.target, LIMITS.guide, "rgba(217,154,30,.10)");
+  band(LIMITS.guide, LIMITS.unacceptable, "rgba(224,106,44,.10)");
+  band(LIMITS.unacceptable, maxP, "rgba(200,51,58,.10)");
+  const dt = STEP_MIN / 60;
+  for (let h = 0; h < 24; h += dt) {
+    const mid = h + dt / 2, w = x(h + dt) - x(h) + 0.3;
+    if (personsAt(s, mid) > 0) o += `<rect x="${x(h)}" y="${T + ph - 14}" width="${w}" height="6" fill="${COLORS.gold}" opacity=".7"/>`;
+    if (ventOn(s, mid)) o += `<rect x="${x(h)}" y="${T + ph - 6}" width="${w}" height="6" fill="${COLORS.blue}" opacity=".35"/>`;
+  }
+  const stepP = maxP - minP > 2000 ? 400 : 200;
+  for (let v = Math.ceil(minP / stepP) * stepP; v <= maxP; v += stepP) {
+    o += `<line x1="${L}" x2="${L + pw}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ea"/>`;
+    o += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5f6d76">${v}</text>`;
+  }
+  for (let h = 0; h <= 24; h += 2) {
+    o += `<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${T + ph}" stroke="#eef1f3"/>`;
+    o += `<text x="${x(h)}" y="${T + ph + 18}" text-anchor="middle" font-size="11" fill="#5f6d76">${h}:00</text>`;
+  }
+  o += `<text x="6" y="${T + 10}" font-size="11" fill="#5f6d76">ppm</text>`;
+  for (const [v, c, t] of [[LIMITS.target, COLORS.ok, "1000 Ziel"], [LIMITS.guide, COLORS.warn, "1400 Richtwert"], [LIMITS.unacceptable, COLORS.crit, "2000"]]) {
+    if (v > maxP) continue;
+    o += `<line x1="${L}" x2="${L + pw}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1.2"/>`;
+    o += `<text x="${L + pw - 4}" y="${y(v) - 5}" text-anchor="end" font-size="11" font-weight="600" fill="${c}">${t}</text>`;
+  }
+  const path = (res) => res.samples.map(([h, p], i) => `${i ? "L" : "M"}${x(h).toFixed(1)},${y(p).toFixed(1)}`).join("");
+  if (rec) o += `<path d="${path(rec)}" fill="none" stroke="${COLORS.ok}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  o += `<path d="${path(r)}" fill="none" stroke="${COLORS.blue}" stroke-width="2.6"/>`;
+  const px = x(r.peakHour), py = y(r.peak), pc = levelColor(r.peak);
+  const anchor = px > L + pw - 150 ? "end" : "start";
+  o += `<circle cx="${px}" cy="${py}" r="4.5" fill="${pc}"/>`;
+  o += `<text x="${px + (anchor === "end" ? -8 : 8)}" y="${py - 8}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="${pc}">${fmt(r.peak)} ppm · ${fmtHour(r.peakHour)}</text>`;
+  o += `<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="#c9d0d5"/></svg>`;
+  return o;
+}
+
+// ---- Output ----
+let showRec = true;
+function update() {
+  const { s, errs } = readScenario();
+  save();
+  if (errs.length) { $("out").innerHTML = `<p class="err">Bitte prüfen: ${errs.join(", ")}.</p>`; return; }
+  const r = simulate(s);
+  const pp = peakPersons(s);
+  const recFlow = pp > 0 ? airflowForLimit(s) : null;
+  const rec = recFlow != null ? simulate({ ...s, airflow: recFlow }) : null;
+  const ok = r.peak <= LIMITS.guide && r.aT <= r.occ * 0.1;
+  const [text, col] = r.peak <= LIMITS.target ? ["Luftwechsel reicht – Ziel 1000 ppm wird eingehalten", COLORS.ok]
+    : ok ? ["Luftwechsel knapp – kurz über 1000 ppm", COLORS.warn]
+    : r.peak <= LIMITS.unacceptable ? ["Luftwechsel reicht nicht – Richtwert 1400 ppm überschritten", COLORS.bad]
+    : ["Luftwechsel deutlich zu klein – über 2000 ppm", COLORS.crit];
+  const mins = (m) => (m === 0 ? "–" : m >= 60 ? `${fmt(m / 60, 1)} h` : `${m} min`);
+  const kpi = (l, v, c) => `<div class="kpi"><div class="l">${l}</div><div class="v"${c ? ` style="color:${c}"` : ""}>${v}</div></div>`;
+  $("out").innerHTML = `
+    <div class="verdict" style="border-color:${col};background:${col}14;color:${col}">${text}</div>
+    <div class="kpis">
+      ${kpi("Spitze", `${fmt(r.peak)} ppm`, levelColor(r.peak))}
+      ${kpi("Mittel bei Belegung", `${fmt(r.mean)} ppm`)}
+      ${kpi("Über 1000 ppm", mins(r.aT))}
+      ${kpi("Über 1400 ppm", mins(r.aG))}
+      ${kpi("Luftwechsel", `${fmt(s.airflow / s.volume, 1)} 1/h`)}
+      ${kpi("Aussenluft pro Person", pp ? `${fmt(s.airflow / pp)} m³/h` : "–")}
+      ${kpi("Raumluftklasse (Mittel)", `IDA/RAL ${r.cls}`)}
+      ${recFlow != null ? kpi("Nötig für 1000 ppm", `${fmt(Math.ceil(recFlow / 10) * 10)} m³/h`, COLORS.ok) : ""}
+    </div>
+    <div class="chartwrap">${chart(s, r, showRec ? rec : null)}</div>
+    <div class="legend">
+      <span><i style="background:${COLORS.blue}"></i>Geplant ${fmt(s.airflow)} m³/h</span>
+      ${rec ? `<label class="noprint-off"><input type="checkbox" id="recToggle" ${showRec ? "checked" : ""}><i style="background:repeating-linear-gradient(90deg,${COLORS.ok} 0 6px,transparent 6px 10px)"></i>Mit ${fmt(Math.ceil(recFlow / 10) * 10)} m³/h (Ziel 1000 ppm)</label>` : ""}
+      <span><i class="box" style="background:${COLORS.gold};opacity:.7"></i>Personen im Raum</span>
+      <span><i class="box" style="background:${COLORS.blue};opacity:.35"></i>Lüftung in Betrieb</span>
+    </div>
+    <p class="note">Raumvolumen ${fmt(s.volume)} m³, Spitzenbelegung ${fmt(pp)} Personen. Einzonen-Modell (vollständige Durchmischung),
+      Tag beginnt auf Aussenluftniveau, Berechnung in ${STEP_MIN}-Minuten-Schritten. Raumluftklasse nach EN 13779 / SIA 382/1 aus dem Mittel über Aussenluft.
+      Fensterlüftung in Pausen ist nicht berücksichtigt. Richtwerte zur Orientierung – BOG H-X rechnet mit demselben Modell.</p>`;
+  const t = $("recToggle");
+  if (t) t.onchange = () => { showRec = t.checked; update(); };
+}
+
+// ---- Persistence (browser only) ----
+function save() {
+  try {
+    const blocks = [...$("blocks").children].map((row) => [row.querySelector(".bs").value, row.querySelector(".be").value, row.querySelector(".bp").value]);
+    const v = {}; for (const id of ["preset", "name", "date", "area", "height", "airflow", "infil", "ventFrom", "ventTo", "perPerson", "outdoor"]) v[id] = $(id).value;
+    localStorage.setItem(STORE, JSON.stringify({ v, blocks }));
+  } catch { /* storage unavailable */ }
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (!d) return false;
+    for (const [id, val] of Object.entries(d.v)) if ($(id)) $(id).value = val;
+    $("blocks").innerHTML = "";
+    d.blocks.forEach(([a, b, p]) => addBlockRow([parseHour(a), parseHour(b), p]));
+    return true;
+  } catch { return false; }
+}
+
+$("infil").value = "0,1"; $("outdoor").value = "420";
+$("date").value = new Date().toLocaleDateString("de-CH");
+if (!load()) applyPreset("classroom");
+$("preset").onchange = () => { applyPreset($("preset").value); update(); };
+$("addBlock").onclick = () => { addBlockRow([12, 13, 10]); update(); };
+for (const id of ["name", "date", "area", "height", "airflow", "infil", "ventFrom", "ventTo", "perPerson", "outdoor"]) $(id).oninput = update;
+update();
+</script>
+</body>
+</html>
