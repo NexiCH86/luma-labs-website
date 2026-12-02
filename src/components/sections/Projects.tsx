@@ -8,6 +8,7 @@ const projects = [
   ["BOG Sanitär", "Beta V0.1 · /sanitaer", "20%"],
   ["BOG FBH", "Beta V0.1 · /fbh", "20%"],
   ["BOG Kühllast", "Beta V0.1 · /kuehllast", "20%"],
+  ["BOG H-X", "Web V0.20 · /hx", "60%"],
   ["BOG CO₂-Verlauf", "Beta V0.1 · /co2", "30%"],
   ["LuMa Control Center", "V1 live", "80%"],
   ["LuMa Air", "In Entwicklung", "20%"],
