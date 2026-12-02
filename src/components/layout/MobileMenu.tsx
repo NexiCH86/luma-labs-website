@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Activity, Boxes, Droplets, ExternalLink, LockKeyhole, Menu, Radar, Wind, X, Zap } from "lucide-react";
+import { Activity, Boxes, Droplets, ExternalLink, Heater, LockKeyhole, Menu, Radar, Wind, X, Zap } from "lucide-react";
 
 const sectionLinks = [
   ["Lösungen", "/#loesungen"],
@@ -16,6 +16,7 @@ const productLinks = [
   ["Energy", "/energy", Zap],
   ["Kanalnetz", "/kanalnetz", Wind],
   ["Sanitär", "/sanitaer", Droplets],
+  ["FBH", "/fbh", Heater],
   ["CO₂-Verlauf", "/co2", Activity],
   ["Control Center", "/control-center", LockKeyhole],
   ["Fusion", "https://bog-fusion.vercel.app", Boxes],
