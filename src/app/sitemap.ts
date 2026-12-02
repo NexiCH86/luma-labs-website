@@ -6,6 +6,7 @@ const BASE = "https://lumalabs.ch";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     ["/", 1],
+    ["/bog", 0.9],
     ["/radar", 0.9],
     ["/radar/sat", 0.8],
     ["/radar/stars", 0.8],

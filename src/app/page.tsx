@@ -2,6 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
+import { BogTools } from "@/components/sections/BogTools";
 import { Solutions } from "@/components/sections/Solutions";
 import { Projects } from "@/components/sections/Projects";
 import { Technology } from "@/components/sections/Technology";
@@ -13,6 +14,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Stats />
+      <BogTools />
       <Solutions />
       <Projects />
       <Technology />

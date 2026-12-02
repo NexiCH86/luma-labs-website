@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ChartSpline, ExternalLink, Heater, Snowflake, LockKeyhole, Radar, Boxes, Droplets, Wind, Zap } from "lucide-react";
+import { Boxes, ExternalLink, LockKeyhole, Radar } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { MobileMenu } from "./MobileMenu";
 
@@ -18,20 +18,20 @@ export function Navbar() {
           <Logo gradientId="lumaSignetNav" />
         </Link>
 
-        <div className="ml-6 hidden items-center gap-2 whitespace-nowrap text-[12.5px] uppercase tracking-[0.05em] text-slate-300 min-[1960px]:flex">
+        <div className="ml-6 hidden items-center gap-2 whitespace-nowrap text-[12.5px] uppercase tracking-[0.05em] text-slate-300 min-[1280px]:flex">
           {sectionLinks.map(([label, href]) => (
             <Link key={href} href={href} className="transition hover:text-[#00D7E6]">
               {label}
             </Link>
           ))}
 
-          <a
-            href="https://bog-fusion.vercel.app"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
+          <Link
+            href="/bog"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#0091BA]/50 bg-[#0091BA]/10 px-2.5 py-2 font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#BCA95B]/70 hover:bg-[#0091BA]/20"
           >
-            <Boxes className="h-4 w-4" />
-            FUSION
-          </a>
+            <Boxes className="h-4 w-4 text-[#BCA95B]" />
+            BOG TOOLS
+          </Link>
 
           <Link
             href="/radar"
@@ -39,62 +39,6 @@ export function Navbar() {
           >
             <Radar className="h-4 w-4" />
             RADAR
-          </Link>
-
-          <Link
-            href="/energy"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <Zap className="h-4 w-4" />
-            ENERGY
-          </Link>
-
-          <Link
-            href="/kanalnetz"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <Wind className="h-4 w-4" />
-            KANALNETZ
-          </Link>
-
-          <Link
-            href="/sanitaer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <Droplets className="h-4 w-4" />
-            SANITÄR
-          </Link>
-
-          <Link
-            href="/fbh"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <Heater className="h-4 w-4" />
-            FBH
-          </Link>
-
-          <Link
-            href="/kuehllast"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <Snowflake className="h-4 w-4" />
-            KÜHLLAST
-          </Link>
-
-          <Link
-            href="/hx"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <ChartSpline className="h-4 w-4" />
-            H-X
-          </Link>
-
-          <Link
-            href="/co2"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#00D7E6]/30 bg-[#00D7E6]/[0.035] px-2.5 py-2 font-semibold text-cyan-100/80 transition hover:-translate-y-0.5 hover:border-[#00D7E6]/60 hover:bg-[#00D7E6]/[0.09] hover:text-white"
-          >
-            <Activity className="h-4 w-4" />
-            CO₂
           </Link>
 
           <Link
