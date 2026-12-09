@@ -3,7 +3,7 @@
  */
 const projects = [
   ["LuMa RADAR", "Live · AIR, SAT & STARS", "90%"],
-  ["BOG Energy Studio", "Beta V0.2 · /energy", "35%"],
+  ["BOG Energy Studio", "Beta V0.4 · /energy", "35%"],
   ["BOG Kanalnetz", "Beta V0.2 · /kanalnetz", "25%"],
   ["BOG Sanitär", "Beta V0.2 · /sanitaer", "20%"],
   ["BOG FBH", "Beta V0.2 · /fbh", "20%"],

@@ -45,7 +45,7 @@ export const bogTools: BogTool[] = [
   {
     slug: "energy",
     name: "BOG Energy Studio",
-    version: "Beta V0.2",
+    version: "Beta V0.4",
     fachbereich: "Energie",
     zugang: "offen",
     icon: "zap",
