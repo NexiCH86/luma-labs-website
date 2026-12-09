@@ -26,7 +26,7 @@ export default function KuehllastPage() {
         <div className="mx-auto flex max-w-[1480px] flex-col gap-6 px-6 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-10">
           <div className="max-w-3xl">
             <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#00D7D5]">
-              BOG Kühllast · Beta V0.1
+              BOG Kühllast · Beta V0.2
             </p>
             <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
               Kühllast pro Raum – und welches System sie abführt.
