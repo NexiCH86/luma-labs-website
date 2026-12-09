@@ -45,7 +45,7 @@ export const bogTools: BogTool[] = [
   {
     slug: "energy",
     name: "BOG Energy Studio",
-    version: "Beta V0.2",
+    version: "Beta V0.4",
     fachbereich: "Energie",
     zugang: "offen",
     icon: "zap",
@@ -65,7 +65,7 @@ export const bogTools: BogTool[] = [
   {
     slug: "kanalnetz",
     name: "BOG Kanalnetz",
-    version: "Beta V0.1",
+    version: "Beta V0.2",
     fachbereich: "Lüftung",
     zugang: "offen",
     icon: "wind",
@@ -126,7 +126,7 @@ export const bogTools: BogTool[] = [
   {
     slug: "sanitaer",
     name: "BOG Sanitär",
-    version: "Beta V0.1",
+    version: "Beta V0.2",
     fachbereich: "Sanitär",
     zugang: "offen",
     icon: "droplets",
@@ -146,7 +146,7 @@ export const bogTools: BogTool[] = [
   {
     slug: "fbh",
     name: "BOG FBH",
-    version: "Beta V0.1",
+    version: "Beta V0.2",
     fachbereich: "Heizung",
     zugang: "offen",
     icon: "heater",
@@ -166,7 +166,7 @@ export const bogTools: BogTool[] = [
   {
     slug: "kuehllast",
     name: "BOG Kühllast",
-    version: "Beta V0.1.1",
+    version: "Beta V0.2",
     fachbereich: "Kälte",
     zugang: "offen",
     icon: "snowflake",
