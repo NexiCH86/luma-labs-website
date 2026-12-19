@@ -44,7 +44,7 @@ export default async function PortalPage() {
                 {/* HEADER */}
                 <header className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
                     <div>
-                        <LumaSignet className="mb-5 h-11 w-11" gradientId="lumaSignetPortal" />
+                        <LumaSignet className="mb-5 h-11 w-11" />
 
                         <p className="mb-3 text-xs font-medium uppercase tracking-[0.35em] text-cyan-300/70">
                             Private Portal

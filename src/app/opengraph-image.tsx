@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { BRAND_COLORS, SIGNET_POLYGONS, SIGNET_VIEWBOX } from "@/components/brand/LumaSignet";
+import { BRAND_COLORS, SIGNET_SHAPES, SIGNET_VIEWBOX } from "@/components/brand/LumaSignet";
 
 /*
  * Vorschaubild fuer geteilte Links (WhatsApp, Discord, LinkedIn …).
@@ -24,15 +24,8 @@ export default function OpengraphImage() {
         }}
       >
         <svg width="260" height="248" viewBox={SIGNET_VIEWBOX}>
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor={BRAND_COLORS.cyanDark} />
-              <stop offset="55%" stopColor={BRAND_COLORS.cyan} />
-              <stop offset="100%" stopColor={BRAND_COLORS.cyanLight} />
-            </linearGradient>
-          </defs>
-          {SIGNET_POLYGONS.map((points) => (
-            <polygon key={points} points={points} fill="url(#g)" />
+          {SIGNET_SHAPES.map((shape) => (
+            <polygon key={shape.points} points={shape.points} fill={shape.fill} />
           ))}
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
