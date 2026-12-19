@@ -10,6 +10,7 @@ Diese Brand-Library ist die zentrale **Single Source of Truth** für das LuMa-La
 - Brand name: **LuMa Labs**
 - Signet: geometric **LM monogram**
 - Primary usage: dark graphite background + cyan/petrol LM signet + off-white wordmark
+- Signet colors since 2026-12-19 («Zweiton», NEX-82): **L in Petrol `#00AFC2`, M in Cyan light `#00F0FF`**, flat fills, no gradient. The LM shapes themselves are unchanged. App icons in `app-icons/` still use the former gradient until they are rolled out.
 - Tagline: **Engineering tomorrow.**
 - Extended line: **Connecting Engineering, Software & Smart Infrastructure.**
 

@@ -20,7 +20,7 @@ export default async function ControlCenterLoginPage({ searchParams }: LoginPage
             <div className="w-full max-w-md">
                 <div className="mb-10 text-center">
                     <div className="mb-6 flex justify-center">
-                        <LumaSignet className="h-14 w-14" gradientId="lumaSignetCcLogin" />
+                        <LumaSignet className="h-14 w-14" />
                     </div>
                     <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.35em] text-cyan-300/70"><ShieldCheck className="h-3.5 w-3.5" /> Secure Operations</p>
                     <h1 className="text-4xl font-semibold tracking-tight">LuMa Control Center</h1>

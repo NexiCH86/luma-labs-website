@@ -15,7 +15,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#061019]/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-20 max-w-[1960px] items-center justify-between px-6 lg:px-10">
         <Link href="/" aria-label="LuMa Labs Startseite">
-          <Logo gradientId="lumaSignetNav" />
+          <Logo />
         </Link>
 
         <div className="ml-6 hidden items-center gap-2 whitespace-nowrap text-[12.5px] uppercase tracking-[0.05em] text-slate-300 min-[1280px]:flex">

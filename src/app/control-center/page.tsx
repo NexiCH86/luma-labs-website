@@ -199,7 +199,7 @@ export default async function ControlCenterPage() {
       <div className="border-b border-white/5 bg-[#081719]/90">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 py-7 sm:flex-row sm:items-center">
           <div className="flex items-center gap-5">
-            <LumaSignet className="h-12 w-12 shrink-0" gradientId="lumaSignetCc" />
+            <LumaSignet className="h-12 w-12 shrink-0" />
             <div>
               <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.3em] text-cyan-300/60">
                 <ShieldCheck className="h-4 w-4" /> LuMa Labs · Secure Operations

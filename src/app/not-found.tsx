@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#061019] px-6 text-white">
       <div className="max-w-lg text-center">
-        <LumaSignet className="mx-auto h-16 w-16" gradientId="lumaSignetNotFound" />
+        <LumaSignet className="mx-auto h-16 w-16" />
         <p className="mt-8 text-xs font-medium uppercase tracking-[0.3em] text-[#00D7E6]">
           Fehler 404
         </p>
