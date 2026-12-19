@@ -5,6 +5,9 @@ Version 1.0 — 30 August 2026
 ## Binding design rule
 The LM Monogram is the parent brand. Every LuMa Labs product or service keeps the same LM geometry and receives exactly one product glyph in the reserved upper-right area.
 
+## Colors (since 19 December 2026)
+LM monogram «Zweiton»: L in Petrol `#00AFC2`, M in Cyan light `#00F0FF`, flat fills, no gradient. Glyphs stay Cyan `#00D7E6`.
+
 ## Current family
 - LuMa Slate — layers / E-Ink workspace
 - BOG Fusion — cube / BIM & collaboration
