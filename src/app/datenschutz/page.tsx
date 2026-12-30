@@ -138,6 +138,18 @@ export default function DatenschutzPage() {
             gespeichert, bis ihre Löschung verlangt wird.
           </li>
           <li>
+            Wer sich für ein Rennen anmeldet, speichert beim LuMa Bot Anzeigename,
+            Discord-Nummer, Klassen, Startzeiten, Angaben zu iRating und Notiz sowie das Team.
+            Die Meldung ist auf dem Discord-Server LuMa SimRacing für die Mitglieder sichtbar
+            und bleibt, bis die Rennleitung das Rennen löscht.
+          </li>
+          <li>
+            Für Stintpläne gehen die Namen der eingeteilten Fahrer an LuMa Stint
+            (stint.lumalabs.ch) auf demselben Server. LuMa Stint erhält bei der Anmeldung
+            Name, Kennung und Teams von Garage 61 und setzt ein technisch notwendiges
+            Sitzungs-Cookie. Eine Anmeldung verfällt nach 30 Tagen ohne Nutzung.
+          </li>
+          <li>
             Einstellungen, Dashes und Fahrdaten bleiben auf dem eigenen PC und werden nicht an
             LuMa Labs übertragen. Wer im Programm Webseiten wie YouTube oder Twitch öffnet,
             verbindet sich direkt mit dem jeweiligen Anbieter.
