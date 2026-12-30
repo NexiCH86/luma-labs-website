@@ -13,8 +13,8 @@ export default function DatenschutzPage() {
       <section>
         <p>
           Diese Erklärung informiert darüber, welche Personendaten beim Besuch von
-          lumalabs.ch bearbeitet werden. Sie richtet sich nach dem Schweizer
-          Datenschutzgesetz (DSG). Stand: Oktober 2026.
+          lumalabs.ch und bei der Nutzung von LuMa Lay bearbeitet werden. Sie richtet sich nach dem Schweizer
+          Datenschutzgesetz (DSG). Stand: Dezember 2026.
         </p>
       </section>
 
@@ -105,6 +105,42 @@ export default function DatenschutzPage() {
           <li>
             Projekte und Eingaben werden ausschliesslich lokal im Browser gespeichert (Local
             Storage) oder als Datei heruntergeladen. Sie werden nicht an diese Website übertragen.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Daten in LuMa Lay</h2>
+        <p>
+          LuMa Lay ist ein Overlay-Programm für iRacing. Die Anmeldung läuft über Discord und
+          einen eigenen Dienst (lay.lumalabs.ch). Sie dient dazu, das Programm nur
+          freigegebenen Personen zugänglich zu machen und Updates auszuliefern.
+        </p>
+        <ul>
+          <li>
+            Gespeichert werden Discord-Nummer und Anzeigename, der Zeitpunkt der ersten und der
+            letzten Nutzung, die Programmversion, der Stand der Freigabe und ein
+            Prüfwert (Hash) des Anmeldeschlüssels. Passwort, E-Mail-Adresse und Serverliste
+            von Discord werden nicht abgefragt.
+          </li>
+          <li>
+            Die Daten liegen auf einem eigenen Server in der Schweiz. Name, Version und letzte
+            Nutzung sieht zudem die Leitung des Discord-Servers LuMa SimRacing in einem
+            internen Kanal.
+          </li>
+          <li>
+            Die Verbindung zum Dienst läuft über Cloudflare. Cloudflare und Discord (beide USA)
+            verarbeiten dabei technisch bedingt Daten wie die IP-Adresse. Es gelten deren
+            Datenschutzbestimmungen. Der Dienst selbst speichert keine IP-Adressen.
+          </li>
+          <li>
+            Eine Anmeldung verfällt nach 90 Tagen ohne Nutzung. Die übrigen Angaben bleiben
+            gespeichert, bis ihre Löschung verlangt wird.
+          </li>
+          <li>
+            Einstellungen, Dashes und Fahrdaten bleiben auf dem eigenen PC und werden nicht an
+            LuMa Labs übertragen. Wer im Programm Webseiten wie YouTube oder Twitch öffnet,
+            verbindet sich direkt mit dem jeweiligen Anbieter.
           </li>
         </ul>
       </section>
